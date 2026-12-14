@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="api-base" content="">
+    <title>Рекламные баннеры</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="page masthead-content">
+            <h1>Рекламные баннеры</h1>
+            <button type="button" class="button button-new" id="new-banner">Новый баннер</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <p id="catalog-feedback" class="feedback" role="status"></p>
+        <p id="catalog-status" class="catalog-status" role="status">Загружаем баннеры…</p>
+        <button type="button" class="button button-secondary" id="retry-banners" hidden>Повторить загрузку</button>
+        <div id="banner-list" class="banner-grid" aria-busy="true"></div>
+    </main>
+
+    <template id="banner-template">
+        <article class="banner-card">
+            <p class="banner-state" hidden></p>
+            <h2 class="banner-title"></h2>
+            <p class="product-name"></p>
+            <div class="banner-prices">
+                <strong class="final-price"></strong>
+                <del class="original-price" hidden></del>
+                <span class="discount" hidden></span>
+            </div>
+            <div class="banner-actions" hidden>
+                <button type="button" class="button button-secondary edit-banner">Изменить</button>
+                <button type="button" class="button button-delete delete-banner">Удалить</button>
+            </div>
+        </article>
+    </template>
+
+    <dialog id="banner-dialog" aria-labelledby="form-heading">
+        <form id="banner-form">
+            <h2 class="dialog-heading" id="form-heading">Новый баннер</h2>
+            <p class="feedback" id="form-feedback" role="status"></p>
+            <div class="editor-grid">
+                <fieldset id="banner-fields">
+                    <label for="title">Рекламный заголовок</label>
+                    <input id="title" name="title" maxlength="200" required autofocus>
+
+                    <label for="product-name">Название товара</label>
+                    <input id="product-name" name="product_name" maxlength="100" required>
+
+                    <label for="price-rubles">Исходная цена, ₽</label>
+                    <input id="price-rubles" name="price" inputmode="decimal" maxlength="24" required>
+
+                    <label class="checkbox"><input type="checkbox" name="discount_enabled"> Добавить скидку</label>
+                    <div id="discount-field" hidden>
+                        <label for="discount-percent">Скидка, %</label>
+                        <input id="discount-percent" name="discount_percent" type="number" min="0" max="100" step="1">
+                    </div>
+                    <label class="checkbox"><input type="checkbox" name="is_active" checked> Баннер активен</label>
+                </fieldset>
+                <section aria-labelledby="preview-heading">
+                    <h3 id="preview-heading">Предпросмотр</h3>
+                    <div id="banner-preview"></div>
+                </section>
+            </div>
+            <div class="dialog-actions">
+                <button type="button" class="button button-secondary" id="cancel-banner">Отмена</button>
+                <button type="submit" class="button button-primary" id="save-banner">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="delete-dialog" aria-labelledby="delete-heading">
+        <form id="delete-form">
+            <h2 class="dialog-heading" id="delete-heading">Удалить баннер?</h2>
+            <p class="delete-description" id="delete-description"></p>
+            <p class="feedback" id="delete-feedback" role="status"></p>
+            <div class="dialog-actions">
+                <button type="button" class="button button-secondary" id="cancel-delete" autofocus>Отмена</button>
+                <button type="submit" class="button button-danger" id="confirm-delete">Удалить</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
